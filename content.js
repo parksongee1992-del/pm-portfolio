@@ -8,9 +8,8 @@ const CONTENT = {
   tagline: "복잡한 문제를 구조로 풀고, AI로 일하는 방식을 바꿉니다",
   photo: "images/profile.webp",
 
-  // 공개할 이메일을 적으면 복사 버튼과 메일 폼이 나타납니다. 비우면 가린 연락처만 보입니다.
-  email: "",
-  maskedContact: ["+82 10-****-****", "s*******@naver.com"],
+  // 이메일을 비우면 복사 버튼과 메일 폼이 사라집니다.
+  email: "songe777@naver.com",
   links: [],
 
   intro: {

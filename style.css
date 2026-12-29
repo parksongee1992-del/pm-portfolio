@@ -99,7 +99,7 @@ nav a:hover,nav a[aria-current]{color:#fff}
 .quotes{display:flex;gap:20px;overflow-x:auto;padding-bottom:16px}
 .quotes .card{flex:0 0 min(360px,84vw)}
 
-.contact{background:var(--black);color:#ffffffc4}
+.contact{scroll-margin-top:-16px;background:var(--black);color:#ffffffc4}
 .contact h2,.contact .more{color:#fff}
 .contact small,.contact label{color:#ffffffa0;font-size:14px}
 .contact .two{gap:clamp(32px,6vw,80px)}

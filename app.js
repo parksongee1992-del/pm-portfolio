@@ -123,7 +123,7 @@
         <label for="from">이름<input id="from" autocomplete="name" required></label>
         <label for="message">메시지<textarea id="message" required></textarea></label>
         <button class="btn" type="submit">메일 앱에서 보내기</button><small id="note" role="status"></small></form>`
-      : `<div>${list(C.maskedContact, (c) => `<small>${c.includes("@") ? "이메일" : "연락처"}</small><p class="mail">${esc(c)}</p>`)}</div>`}
+      : ""}
     </div></section>`;
 
   let filter = "";

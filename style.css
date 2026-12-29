@@ -129,7 +129,7 @@ textarea{min-height:140px;resize:vertical}
 .facts dt{font-weight:700;color:var(--ink)}
 .facts dd{margin:0}
 .points{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px 32px}
-.points.n4{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.points.n4{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(230px,34%)),1fr))}
 .points p{margin-top:6px}
 .cmp li{display:grid;grid-template-columns:130px 1fr 1.3fr;gap:20px;align-items:center;padding-block:16px;border-top:1px solid var(--line)}
 .cmp li:first-child{border:0;padding-top:0}.cmp li:last-child{padding-bottom:0}

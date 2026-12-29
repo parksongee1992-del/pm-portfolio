@@ -140,7 +140,7 @@
   const shots = (items) => `<div class="shots">${list(items, ([src, t, b]) => `<figure><div><img src="${esc(src)}" alt="${esc(t)} 화면"></div><figcaption><h4>${esc(t)}</h4><small>${esc(b)}</small></figcaption></figure>`)}</div>`;
   const bars = ({ title, items }) => {
     const max = Math.max(...items.map((i) => i[1]));
-    return `<div class="card"><small>${esc(title)}</small><ul class="bars">${list(items, ([t, n, l]) => `<li${t === "개편 전" ? ' class="base"' : ""}><span>${esc(t)}</span><div><i style="width:${(n / max) * 78}%"></i><b>${esc(l)}</b></div></li>`)}</ul></div>`;
+    return `<div class="card"><small>${esc(title)}</small><ul class="bars">${list(items, ([t, n, l]) => `<li${t === "개편 전" ? ' class="base"' : ""}><span>${esc(t)}</span><div><i style="--r:${n / max}"></i><b>${esc(l)}</b></div></li>`)}</ul></div>`;
   };
   const step = (s) => `<section><p class="tag">${esc(s.tag)}</p><h2>${esc(s.title)}</h2>${s.body ? `<p class="say">${esc(s.body)}</p>` : ""}
     ${s.compare ? compare(s.compare) : ""}${s.shots ? shots(s.shots) : ""}${s.bars ? bars(s.bars) : ""}${s.points ? points(s.points) : ""}</section>`;

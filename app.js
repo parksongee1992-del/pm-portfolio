@@ -145,7 +145,7 @@
   const step = (s) => `<section><p class="tag">${esc(s.tag)}</p><h2>${esc(s.title)}</h2>${s.body ? `<p class="say">${esc(s.body)}</p>` : ""}
     ${s.compare ? compare(s.compare) : ""}${s.shots ? shots(s.shots) : ""}${s.bars ? bars(s.bars) : ""}${s.points ? points(s.points) : ""}</section>`;
 
-  const detail = (p) => `<div class="page"><small>${esc(p.company)}, ${esc(p.category)}</small><h1>${esc(p.fullTitle)}</h1><p>${esc(p.overview)}</p>
+  const detail = (p) => `<div class="page"><a class="more" href="#all">← 프로젝트 전체보기</a><small>${esc(p.company)}, ${esc(p.category)}</small><h1>${esc(p.fullTitle)}</h1><p>${esc(p.overview)}</p>
       <ul class="metrics">${list(p.metrics, ([n, l]) => `<li><b>${esc(n)}</b><small>${esc(l)}</small></li>`)}</ul></div>
     <article class="wrap band detail" style="padding-top:48px">
     ${when(p.screens, () => `<div class="screens n${p.screens.length}">${list(p.screens, (s) => `<img src="${esc(s)}" alt="${esc(p.title)} 화면">`)}</div>`)}
@@ -175,8 +175,11 @@
       if (next === "home") seen.observe($("#contact"));
     }
     if (next === "home" && hash) document.getElementById(hash)?.scrollIntoView({ behavior: fresh ? "instant" : "auto" });
-    document.querySelectorAll("nav a").forEach((a) => {
-      if (a.hash === `#${next}`) a.setAttribute("aria-current", "page");
+    // 홈 안의 섹션 주소(#ax 등)로 이동하면 Home 대신 그 메뉴를 현재 위치로 표시합니다.
+    const links = [...document.querySelectorAll("nav a")];
+    const current = next === "home" && links.some((a) => a.hash === `#${hash}`) ? hash : next;
+    links.forEach((a) => {
+      if (a.hash === `#${current}`) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
     toggle(false);
